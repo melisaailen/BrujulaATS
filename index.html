@@ -1052,6 +1052,53 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
  .options{grid-template-columns:1fr}
  .cvgrid{grid-template-columns:1fr}.th{width:140px;height:198px}.th .paper{transform:scale(.176)}
 }
+/* Celular: nada se pasa del ancho, encabezados que se acomodan y avisos de deslizar */
+.card,.card-head>div,.sec,.sec>*,.steps>*{min-width:0}
+.card-head>div{flex:1 1 auto}
+.tablewrap{max-width:100%;-webkit-overflow-scrolling:touch}
+.slhint,.navtoggle,.accAll,.foldbtn{display:none}
+@media(max-width:900px){.steps,[data-sec] .steps{grid-template-columns:minmax(0,1fr)!important}.content{overflow-x:hidden}}
+@media(max-width:760px){
+ .slhint{display:block;margin:6px 2px 0;font-size:12px;color:var(--muted);text-align:right}
+ .slhint[hidden]{display:none}
+}
+@media(max-width:560px){
+ .card-head{flex-wrap:wrap;align-items:flex-start}
+ .card-head>div{flex:1 1 calc(100% - 46px)}
+ .card-head>button{flex:1 1 100%;width:100%}
+ [data-sec=priv] .card-head{flex-wrap:nowrap}[data-sec=priv] .card-head>div{flex:none}
+ .card h2,.cr li,.cr p{overflow-wrap:break-word}
+ .cr .table td:last-child{white-space:normal}.cr .table td,.cr .table th{padding:8px 9px;font-size:12.5px}
+}
+
+/* Celular: menú desplegable, bloques plegables y márgenes parejos */
+@media(max-width:760px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .side-nav{min-width:0;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;position:relative;z-index:30;display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 12px;scroll-snap-type:none}
+ .navtoggle{display:flex;order:1;flex:1 1 auto;min-width:0;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid #ffffff30;background:linear-gradient(135deg,#b08968,#8a6a4f);color:#fff;font-weight:600;font-size:15px;text-align:left;box-shadow:0 6px 16px #0005}
+ .navtoggle svg{width:20px;height:20px;flex:none}
+ .navtoggle span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .navtoggle i{font-style:normal;font-size:13px;transition:transform .2s}
+ .side-nav.open .navtoggle i{transform:rotate(180deg)}
+ .who{order:2;flex:none;padding:0;margin:0;background:none;border:0}.who b{display:none}
+ .who .chg{white-space:nowrap;font-size:13px;padding:11px 12px;border:1px solid var(--gb);border-radius:14px;background:#ffffff0d;color:var(--ink)}
+ .nav{order:3;position:absolute;left:10px;right:10px;top:calc(100% - 2px);display:none!important;flex-direction:column;gap:2px;padding:6px;border-radius:16px;background:#0e1519;border:1px solid var(--gb);box-shadow:0 22px 44px #000c;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto}
+ .side-nav.open .nav{display:flex!important}
+ .nv{width:100%;justify-content:flex-start;padding:13px 14px;font-size:15px}
+ .content,.content:has(.sec[data-sec=res]:not([hidden])){padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px))}
+ /* bloques informativos plegables */
+ .acc>.card-head{cursor:pointer;position:relative;padding-right:36px;margin-bottom:0;-webkit-tap-highlight-color:transparent}
+ .acc>.card-head:after{content:"▾";position:absolute;right:0;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gb);font-size:13px;transition:transform .2s;background:#ffffff0d}
+ .acc.open>.card-head:after{transform:rotate(180deg)}
+ .acc.open>.card-head{margin-bottom:16px}
+ .acc:not(.open)>*:not(.card-head){display:none!important}
+ .acc:not(.open) .card-head p{display:none}
+ .accAll{display:inline-flex;margin:0 0 12px;padding:9px 16px;font-size:13px}
+ /* textos largos de resultados */
+ .callout.fold:not(.open){max-height:5.4em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+ .foldbtn{display:inline-flex;margin:-4px 0 12px;padding:7px 14px;font-size:13px;border-radius:99px;border:1px solid var(--gb);background:#ffffff0d;color:var(--ink)}
+}
+@media(max-width:520px){.results-head>div:first-child{flex:none}}
 </style><main class="page" id="inicio">
 <section class="home view" id="home">
   <div class="g tex banner" id="banner"><div><svg id="compass" class="idle" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><g id="needle" class="nd"><path d="M29.5 13.5 26 25l-11.5 9.5L18 23z" fill="currentColor"/></g></svg>BRÚJULA</div></div>
@@ -3316,6 +3363,37 @@ if(window.ResizeObserver)new ResizeObserver(()=>{if(!modal.hidden)paintModalFit(
 selTxt();
 applyAccent(accent);
 ctl();thumbs();
+})();
+
+/* Celular: menú desplegable, bloques plegables y avisos de deslizar */
+(function(){const mq=matchMedia('(max-width:760px)'),nav=document.querySelector('.side-nav');if(!nav)return;
+ const tg=document.createElement('button');tg.type='button';tg.id='navToggle';tg.className='navtoggle';tg.setAttribute('aria-haspopup','true');tg.setAttribute('aria-expanded','false');
+ nav.insertBefore(tg,nav.querySelector('.who'));
+ const lab=()=>{const a=document.querySelector('.nv.on'),sv=a&&a.querySelector('svg');tg.innerHTML=(sv?sv.outerHTML:'')+'<span>'+(a?a.textContent.trim():'Menú')+'</span><i aria-hidden="true">▾</i>'};
+ const close=()=>{nav.classList.remove('open');tg.setAttribute('aria-expanded','false')};
+ tg.addEventListener('click',()=>{const o=nav.classList.toggle('open');tg.setAttribute('aria-expanded',o)});
+ document.addEventListener('click',e=>{if(e.target.closest('.nv')){close();setTimeout(lab,60)}else if(!e.target.closest('.navtoggle'))close()},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ lab();new MutationObserver(lab).observe(document.querySelector('.nav'),{subtree:true,attributes:true,attributeFilter:['class']});
+ /* plegables en secciones informativas */
+ ['real','how','crit','priv'].forEach(k=>{const sec=document.querySelector('.sec[data-sec="'+k+'"]');if(!sec)return;const cards=[...sec.querySelectorAll('.steps>article.card')];if(cards.length<2)return;
+  const ex=(c,o)=>{c.classList.toggle('open',o);const h=c.querySelector(':scope>.card-head');if(h)h.setAttribute('aria-expanded',o)};
+  cards.forEach((c,i)=>{c.classList.add('acc');const h=c.querySelector(':scope>.card-head');if(!h)return;h.setAttribute('role','button');h.tabIndex=0;ex(c,i===0);
+   h.addEventListener('click',e=>{if(e.target.closest('a'))return;ex(c,!c.classList.contains('open'));upd()});h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
+  const st=sec.querySelector('.steps'),b=document.createElement('button');b.type='button';b.className='secondary accAll';b.textContent='Abrir todo';
+  b.onclick=()=>{const all=cards.every(c=>c.classList.contains('open'));cards.forEach(c=>ex(c,!all));b.textContent=all?'Abrir todo':'Cerrar todo';upd()};st.before(b)});
+ /* textos largos de resultados con "Ver más" */
+ const fold=()=>{if(!mq.matches)return;document.querySelectorAll('.foldbtn').forEach(b=>{const c=b.previousElementSibling;if(!c||!c.classList.contains('fold'))b.remove()});
+  document.querySelectorAll('.results .callout,#resultBody .callout,[data-sec=ats] .callout').forEach(c=>{if(c.dataset.f||c.closest('.cr')||c.textContent.length<170)return;c.dataset.f='1';c.classList.add('fold');
+   const b=document.createElement('button');b.type='button';b.className='foldbtn';b.textContent='Ver más ▾';b.onclick=()=>{const o=c.classList.toggle('open');b.textContent=o?'Ver menos ▴':'Ver más ▾'};c.after(b)})};
+ let ft=0;const sched=()=>{clearTimeout(ft);ft=setTimeout(fold,200)};
+ new MutationObserver(sched).observe(document.querySelector('#content'),{childList:true,subtree:true});fold();
+ /* tablas que se deslizan */
+ function upd(){document.querySelectorAll('.tablewrap').forEach(w=>{let h=w.nextElementSibling;const over=w.scrollWidth>w.clientWidth+4&&w.offsetParent!==null;
+   if(over&&!(h&&h.classList.contains('slhint'))){h=document.createElement('div');h.className='slhint';h.textContent='Deslizá hacia el costado para ver toda la tabla →';w.after(h)}
+   if(h&&h.classList.contains('slhint'))h.hidden=!over||w.scrollLeft>w.scrollWidth-w.clientWidth-6})}
+ document.addEventListener('scroll',upd,{passive:true,capture:true});window.addEventListener('resize',()=>{upd();fold()});
+ document.addEventListener('click',()=>setTimeout(upd,120),true);setInterval(upd,1500);setTimeout(upd,300);
 })();
 </script><script>/**
  * @licstart The following is the entire license notice for the
